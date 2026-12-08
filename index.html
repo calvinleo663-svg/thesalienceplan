@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sheet for Salience</title>
+<meta name="claude:search" content="An interactive one-page signal sheet prepared by a candidate for an outbound growth role at a search marketing agency. It shows three brands with recent buying signals on a timeline, why each matters, a first check to run, and an editable opening message with a copy button. Deep navy page with hot pink and mint accents and pill-shaped controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, human agency pitch leave-behind, matched to salience.co.uk.
+   IDEA: a sales "signal radar": fresh buying signals landing on a 90-day strip.
+   PICTURE: navy hero with a large timeline of four signal dots, newest pulsing pink.
+   COLOUR and TYPE: navy #162840 ground, white text, pink #E84393, mint #00E9A6, light pink #FF9AD6; TT Hoves if installed, Hanken Grotesk otherwise, 0.36px tracking.
+   LAYOUT: mint top bar, hero with radar, white pill tabs into a white detail card, navy playbook band. */
+:root{color-scheme:dark;--navy:#162840;--navy2:#10223a;--ink:#ffffff;--soft:rgba(255,255,255,.72);--pink:#E84393;--lpink:#FF9AD6;--mint:#00E9A6;--grey:#EEEEEE;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--ink);font:18px/1.55 "TT Hoves",tthoves,"Hanken Grotesk",Arial,sans-serif;letter-spacing:.36px;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.pk{color:var(--pink)}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{background:var(--mint);color:var(--navy);text-align:center;font-size:14px;font-weight:500;padding:9px 16px}
+.hero .by{display:inline-block;font-size:14px;font-weight:500;border:1.6px solid #fff;border-radius:50px;padding:8px 18px;margin-bottom:26px}
+.hero .kicker{font-size:clamp(18px,2vw,24px);font-weight:500;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:600;max-width:15ch}
+.hero p.lead{font-size:18px;max-width:62ch;margin:20px 0 0;color:var(--soft)}
+.radar{margin-top:34px;background:var(--navy2);border:1.6px solid var(--line);border-radius:30px;padding:22px clamp(14px,3vw,30px) 16px}
+.radar h2{font-size:18px;font-weight:600;margin-bottom:2px}
+.radar .sub{font-size:14px;color:var(--soft)}
+.fig{position:relative;height:180px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<div class="topbar">A signal sheet by Calvin Leo Anchan, candidate for the Salience outbound growth role</div>
+<header class="hero band">
+ <div class="wrap">
+  <div class="by">Prepared 8 December 2026</div>
+  <div class="kicker">Three brands with fresh buying signals</div>
+  <h1>Who should be talking to Salience <span class="pk">this month.</span></h1>
+  <p class="lead">Each brand had a leadership move in the last 60 days. That's when budgets get reviewed and agencies get a fresh look. Pick a brand to see the signal, why it matters, what I'd check first, and the message I'd send.</p>
+  <div class="radar" aria-label="Timeline of signals">
+   <h2>Signal radar, last 90 days</h2>
+   <div class="sub">Each dot is a public leadership move. Newer is hotter. Click a dot to open that brand.</div>
+   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Timeline: Erin Johnson joins Unforgettable on 12 October, Jae Hopkins named Wild Frontiers CMO on 9 November, Victoria Burgess joins amika on 16 November, Nick Talbot becomes Unforgettable AI director on 7 December"></svg></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.white{background:#fff;color:var(--navy)}
+.picker{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--grey);border-radius:50px;padding:6px;margin-bottom:24px}
+.tab{border:0;background:transparent;color:var(--navy);border-radius:50px;padding:10px 20px;min-height:44px;font-weight:500;font-size:16px}
+.tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lpink);color:var(--navy);font-size:13px;font-weight:600;margin-right:8px}
+.tab[aria-selected=true]{background:var(--pink);color:#fff}.tab[aria-selected=true] .n{background:#fff;color:var(--pink)}
+.card{border-radius:30px;background:#f6f6f6;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+.card h3{font-size:clamp(30px,3.8vw,44px);font-weight:600}
+.card .sector{color:#4d5b6e;font-size:16px;margin-top:8px}
+.blk{margin-top:22px}.blk b{display:block;font-size:14px;color:var(--pink);font-weight:600;margin-bottom:4px}
+.blk p{margin:0;max-width:62ch;font-size:17px}.blk a{color:inherit}
+.meter{margin-top:22px;display:grid;gap:9px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:15px}
+.mbar{height:12px;border-radius:50px;background:#e2e2e2;overflow:hidden}.mbar i{display:block;height:100%;background:var(--pink);border-radius:50px;transition:width .5s}
+.mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:20px;padding:16px;margin-top:22px;font-size:16px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--mint);flex:none}
+.opener label{font-size:14px;font-weight:600;color:var(--pink)}
+.opener .to{font-size:15px;color:#4d5b6e;margin:2px 0 8px}
+textarea{width:100%;min-height:210px;font:17px/1.5 "TT Hoves",tthoves,"Hanken Grotesk",Arial,sans-serif;letter-spacing:.36px;color:var(--navy);background:#fff;border:1.6px solid #d9d9d9;border-radius:20px;padding:16px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{border:0;border-radius:50px;padding:10px 26px;min-height:44px;font-weight:500;font-size:16px;background:var(--lpink);color:var(--navy)}
+.btn.ghost{background:transparent;border:1.6px solid var(--navy)}
+.count{font-size:14px;color:#4d5b6e}
+.src{font-size:14px;color:#4d5b6e;margin-top:16px}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.picker{border-radius:24px}}
+</style>
+<main class="white band">
+ <div class="wrap">
+  <div class="picker" role="tablist" id="tabs"></div>
+  <article class="card" id="card" aria-live="polite"></article>
+ </div>
+</main>
+
+<style>
+.play h2{font-size:clamp(32px,4.4vw,56px);font-weight:600;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.05);border:1.6px solid var(--line);border-radius:20px;padding:20px}
+.steps .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--navy);font-weight:600;font-size:15px;margin-bottom:12px}
+.steps b{display:block;font-size:19px;font-weight:600;margin-bottom:6px}
+.steps p{margin:0;font-size:16px;color:var(--soft)}
+.foot{font-size:14px;color:var(--soft);margin-top:30px;max-width:80ch}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="play band">
+ <div class="wrap">
+  <h2>How I'd <span class="pk">work these.</span></h2>
+  <ol class="steps">
+   <li><span class="num">1</span><b>Rank by freshness and fit</b><p>A leadership move in the last 90 days, in travel or ecommerce, goes to the top of the list.</p></li>
+   <li><span class="num">2</span><b>Check before reaching out</b><p>One real finding about their search or AI visibility is what earns the reply.</p></li>
+   <li><span class="num">3</span><b>Multi-thread</b><p>Message the new leader plus one person on their team, each with a different angle, on LinkedIn and email.</p></li>
+   <li><span class="num">4</span><b>Log it in HubSpot</b><p>Record the signal and its date, so a closed-lost or not-now account gets picked up again later.</p></li>
+  </ol>
+  <p class="foot">Signals come from public news, linked on each brand. Priority scores are my own judgement, not data. The Salience result quoted (Riviera Travel, £10.5m through search) is from salience.co.uk. Made by Calvin Leo Anchan as part of an application, not by Salience.</p>
+ </div>
+</section>
+
+<script>
+{
+const TODAY=new Date(2026,11,8);
+const B=[
+ {id:"unforgettable",name:"Unforgettable Travel Company",sector:"Luxury travel: Unforgettable Croatia, Cruise Croatia, Unforgettable Greece",
+  signal:"Two moves in two months. Erin Johnson started on 12 October in a new group marketing director role, with growing the direct sales channel as one of her goals. On 7 December, head of marketing Nick Talbot became AI and automation director, and the company is hiring AI specialists.",
+  why:"More direct bookings is a search problem, and this leadership team clearly cares about AI, so GEO is a natural opener. Unforgettable Croatia has also published its own analysis of UK small-ship search interest, so they already think in search terms.",
+  check:"Search \"small ship cruise Croatia\" on Google and ChatGPT. Note who ranks first and which brands the AI answer recommends.",
+  scores:{Freshness:98,"Sector fit":95,"Search angle":90},
+  to:"LinkedIn, to Erin Johnson (Group Marketing Director)",
+  msg:"Hi Erin, congrats on the new role. You're growing the direct channel just as Nick moves into AI, which is a smart pairing.\n\nMost travel brands don't know what ChatGPT says when someone asks for a Croatia cruise. We track exactly that at Salience.\n\nWould a quick snapshot for Cruise Croatia be useful?",
+  src:[["Cruise Trade News","https://www.cruisetradenews.com/news/unforgettable-travel-company-appoints-erin-johnson-as-marketing-chief"],["Travel Weekly","https://travelweekly.co.uk/news/unforgettable-travel-company-appoints-ai-and-automation-director"],["TravelMole","https://www.travelmole.com/partners_zone/unforgettable-croatia-uk"]]},
+ {id:"amika",name:"amika",sector:"Prestige haircare, own ecommerce plus Boots, Space NK, Douglas, Sephora",
+  signal:"Victoria Burgess joined on 16 November 2026 as amika's first-ever EMEA managing director, based in London. She owns the region's P&L, including ecommerce growth. amika says its EMEA business has doubled in two years.",
+  why:"A brand-new leader with a growth remit and no local agency history. Its hero product, Perk Up dry shampoo, is sold by Sephora, Space NK and Cult Beauty too, so retailers compete with amika's own site for the same searches. That's a sharp ecommerce SEO and PPC angle.",
+  check:"Search \"amika perk up dry shampoo\" in the UK. See whether amika's own site or a retailer wins the top spots and the shopping ads.",
+  scores:{Freshness:88,"Sector fit":85,"Search angle":92},
+  to:"LinkedIn, to Victoria Burgess (MD, EMEA)",
+  msg:"Congrats on the new EMEA role, Victoria. Doubling across EMEA in two years is a great base to build on.\n\nWhen someone in the UK searches for Perk Up, who wins the click: amika, Sephora or Space NK?\n\nI'd love to have a chat when you're free.",
+  src:[["PBL Magazine","https://www.pblmagazine.co.uk/industry-news/amika-appoints-victoria-burgess-as-emea-managing-director"],["Sephora UK listing","https://www.sephora.co.uk/p/Amika-Perk-Up-Dry-Shampoo-234ml"]]},
+ {id:"wild",name:"Wild Frontiers",sector:"Adventure travel, small group and tailor-made tours",
+  signal:"Jae Hopkins was named chief marketing officer in November 2026, joining from Explore Worldwide. She leads marketing across the UK, North America and Australia/NZ. The company, backed by BGF, says it has tripled in size over the past three years.",
+  why:"A new CMO often reviews agencies in the first 90 days, and travel is Salience's strongest sector. The Riviera Travel case study, £10.5m in revenue through search, is a perfect proof point.",
+  check:"Ask ChatGPT and Google for \"best adventure tours in Pakistan\". Pakistan is where Wild Frontiers started, so it should show up. Note whether it does.",
+  scores:{Freshness:80,"Sector fit":95,"Search angle":85},
+  to:"LinkedIn, to Jae Hopkins (CMO)",
+  msg:"Congrats on the CMO move, Jae. Tripling in three years is a strong base to grow from across three markets.\n\nWe helped Riviera Travel drive £10.5m in revenue through search.\n\nDo you know how Wild Frontiers shows up when someone asks ChatGPT for an adventure trip?",
+  src:[["Travel Weekly","https://travelweekly.co.uk/news/wild-frontiers-appoints-explore-worldwide-marketing-director-as-cmo"],["Wild Frontiers: Pakistan","https://wildfrontierstravel.com/en_GB/destination/pakistan"]]}
+];
+const EV=[
+ {d:new Date(2026,9,12),t:"Erin Johnson joins",b:"unforgettable"},
+ {d:new Date(2026,10,9),t:"Wild Frontiers CMO named",b:"wild"},
+ {d:new Date(2026,10,16),t:"amika EMEA MD joins",b:"amika"},
+ {d:new Date(2026,11,7),t:"AI director starts",b:"unforgettable"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const tabs=document.getElementById("tabs"),card=document.getElementById("card");
+let cur=B[0].id;
+tabs.innerHTML=B.map((b,i)=>`<button class="tab" role="tab" id="t-${b.id}" aria-selected="false" data-id="${b.id}"><span class="n">${i+1}</span>${esc(b.name)}</button>`).join("");
+function show(id){
+ cur=id;const b=B.find(x=>x.id===id);
+ tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.id===id));
+ const saved=store.get("msg-"+id);const done=store.get("chk-"+id)==="1";
+ card.innerHTML=`<div>
+  <h3>${esc(b.name)}</h3><div class="sector">${esc(b.sector)}</div>
+  <div class="blk"><b>The signal</b><p>${esc(b.signal)}</p></div>
+  <div class="blk"><b>Why it matters to Salience</b><p>${esc(b.why)}</p></div>
+  <div class="meter">${Object.entries(b.scores).map(([k,v])=>`<div class="mrow"><span>${esc(k)}</span><div class="mbar"><i style="width:0" data-w="${v}"></i></div><span>${v}</span></div>`).join("")}</div>
+  <label class="check"><input type="checkbox" id="chk" ${done?"checked":""}><span><strong>First check.</strong> ${esc(b.check)}</span></label>
+  <div class="src">Sources: ${b.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div>
+ </div>
+ <div class="opener">
+  <label for="msg">The opener</label><div class="to">${esc(b.to)}</div>
+  <textarea id="msg">${esc(saved??b.msg)}</textarea>
+  <div class="row"><button class="btn" id="copy">Copy message</button><button class="btn ghost" id="reset">Reset</button><span class="count" id="count"></span></div>
+ </div>`;
+ requestAnimationFrame(()=>card.querySelectorAll(".mbar i").forEach(i=>i.style.width=i.dataset.w+"%"));
+ const ta=card.querySelector("#msg"),cnt=card.querySelector("#count");
+ const upd=()=>{cnt.textContent=ta.value.length+" characters"};upd();
+ ta.addEventListener("input",()=>{store.set("msg-"+id,ta.value);upd()});
+ card.querySelector("#reset").addEventListener("click",()=>{ta.value=b.msg;store.set("msg-"+id,b.msg);upd()});
+ card.querySelector("#chk").addEventListener("change",e=>store.set("chk-"+id,e.target.checked?"1":"0"));
+ card.querySelector("#copy").addEventListener("click",async e=>{const btn=e.target;try{await navigator.clipboard.writeText(ta.value);btn.textContent="Copied"}catch(err){ta.select();btn.textContent="Selected, press Ctrl+C"}setTimeout(()=>btn.textContent="Copy message",1800)});
+ draw();
+}
+tabs.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)show(t.dataset.id)});
+tabs.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const i=B.findIndex(x=>x.id===cur);const n=B[(i+(e.key==="ArrowRight"?1:B.length-1))%B.length].id;show(n);document.getElementById("t-"+n).focus()});
+const svg=document.getElementById("svg"),fig=document.getElementById("fig");
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ const narrow=W<520,pad=narrow?14:28,y=H*0.55,span=90;
+ const x=d=>pad+(1-(TODAY-d)/864e5/span)*(W-pad*2);
+ let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#E84393" stop-opacity=".6"/><stop offset="1" stop-color="#E84393" stop-opacity="0"/></radialGradient></defs>`;
+ s+=`<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`;
+ [90,60,30,0].forEach(a=>{const xx=x(new Date(TODAY-a*864e5));s+=`<line x1="${xx}" x2="${xx}" y1="${y-6}" y2="${y+6}" stroke="#fff" stroke-opacity=".4"/>`;if(!narrow||a%60===0)s+=`<text x="${xx}" y="${H-8}" font-size="12" text-anchor="${a===90?"start":a===0?"end":"middle"}" fill="#fff" opacity=".6">${a===0?"today":a+" days ago"}</text>`});
+ EV.forEach((ev,i)=>{const xx=x(ev.d),age=(TODAY-ev.d)/864e5,r=10-age/18,on=ev.b===cur,up=i%2===0;
+  s+=`<g style="cursor:pointer" data-b="${ev.b}">`;
+  if(age<10)s+=`<circle cx="${xx}" cy="${y}" r="${r*3.2}" fill="url(#g)"><animate attributeName="r" values="${r*2};${r*3.6};${r*2}" dur="2.4s" repeatCount="indefinite"/></circle>`;
+  s+=`<circle cx="${xx}" cy="${y}" r="${Math.max(r,5)}" fill="${on?"#E84393":"#00E9A6"}" stroke="#162840" stroke-width="2"/>`;
+  const ty=up?y-26:y+34,anc=xx>W-120?"end":xx<120?"start":"middle";
+  s+=`<text x="${xx}" y="${ty}" font-size="${narrow?11:13}" font-weight="${on?600:400}" text-anchor="${anc}" fill="#fff">${narrow?fmt(ev.d):esc(ev.t)+" · "+fmt(ev.d)}</text></g>`});
+ svg.innerHTML=s;
+}
+svg.addEventListener("click",e=>{const g=e.target.closest("g[data-b]");if(g)show(g.dataset.b)});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+show(B[0].id);
+}
+</script>
+</body>
+</html>
